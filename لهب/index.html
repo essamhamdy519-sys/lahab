@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="لهب - قائمة طعام تفاعلية فاخرة. استمتع بتجربة طهي استثنائية مستوحاة من اللهب المباشر.">
+    <title>مطعم لهب | فخامة نارية وتجربة طهي فاخرة</title>
+    
+    <!-- Google Fonts (Cairo for Arabic Typography, Inter & Outfit as fallbacks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Brand Logo -->
+            <a href="#" class="brand-logo" id="brand-logo" aria-label="Lahab Home">
+                <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Minimalist elegant flame concept -->
+                    <path d="M50 95C69.33 95 85 79.33 85 60C85 45 75 32 60 22C68 35 68 48 57 58C46 68 34 56 38 42C25 52 15 65 15 75C15 86.05 23.95 95 35 95C37.5 95 40 93.5 42 92C44 94 47 95 50 95Z" fill="url(#flame-gradient)" />
+                    <path d="M50 95C60 95 68 87.5 68 77C68 69 63 62 55 57C59 64 59 71 53 76C47 81.5 41 75 43 68C36 73 32 79 32 85C32 90.52 36.48 95 42 95C44.5 95 47 93.5 50 95Z" fill="url(#inner-gradient)" />
+                    <defs>
+                        <linearGradient id="flame-gradient" x1="50" y1="20" x2="50" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFB347" />
+                            <stop offset="50%" stop-color="#FF5A1F" />
+                            <stop offset="100%" stop-color="#E53935" />
+                        </linearGradient>
+                        <linearGradient id="inner-gradient" x1="50" y1="55" x2="50" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFF3E0" />
+                            <stop offset="50%" stop-color="#FFB347" />
+                            <stop offset="100%" stop-color="#FF5A1F" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="brand-text">لهب</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="#hero" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#menu-section" class="nav-link">القائمة</a></li>
+                    <li><a href="#about" class="nav-link">قصتنا</a></li>
+                </ul>
+            </nav>
+
+            <!-- Navigation CTA -->
+            <div class="nav-actions">
+                <a href="#menu-section" class="btn-nav">عرض القائمة</a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div id="light-pillar-container" class="light-pillar-container"></div>
+        <canvas id="ember-canvas" class="ember-canvas"></canvas>
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-tagline">تجربة طهي فاخرة</span>
+                <h1 class="hero-title hero-brand-title">لهب</h1>
+                <div class="hero-ctas">
+                    <a href="#menu-section" class="btn-primary">عرض القائمة</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Menu Section -->
+    <section class="menu-section" id="menu-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tagline">قائمتنا الفاخرة</span>
+                <h2 class="section-title">القائمة</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="category-filters-container">
+                <div class="category-filters" id="category-filters">
+                    <button class="filter-btn active" data-category="all">الكل</button>
+                    <!-- Loaded dynamically from Supabase -->
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menu-grid">
+                <!-- Loaded dynamically from Supabase -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-tagline">قصتنا</span>
+                    <h2 class="about-title">ولد في النار، وصُنع للفخامة</h2>
+                    <div class="section-divider"></div>
+                    <p class="about-description">
+                        مطعم «لهب» هو محراب لفن الطهي يتمحور حول الجمال الطبيعي الخام للطهي فوق اللهب المكشوف وعلى الفحم والحطب.
+                    </p>
+                    <p class="about-description">
+                        لقد جردنا المطابخ الحديثة من كل الضوضاء لنعود إلى جذر النكهة. قطع لحم مختارة بعناية، ثمار بحرية طازجة، وخضار عضوية تلمسها ألسنة اللهب، وتتغلغل فيها روائح خشب السنديان المشبوبة لتتحول إلى تحف فنية عصرية.
+                    </p>
+                    <p class="about-description">
+                        كل طبق هو لوحة فنية من التباين: طبقة خارجية مقرمشة متفحمة بنكهة قوية تفسح المجال لقلب طري غني بالعصارة. هذه هي الفخامة التي تحددها حرارة اللهب.
+                    </p>
+                </div>
+                <div class="about-image-wrapper">
+                    <div class="about-glow"></div>
+                    <img src="assets/images/shawarma.png" alt="شاورما لهب الفاخرة المشوية على الفحم" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <a href="#" class="brand-logo" aria-label="Lahab Home">
+                    <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 95C69.33 95 85 79.33 85 60C85 45 75 32 60 22C68 35 68 48 57 58C46 68 34 56 38 42C25 52 15 65 15 75C15 86.05 23.95 95 35 95C37.5 95 40 93.5 42 92C44 94 47 95 50 95Z" fill="url(#flame-gradient-footer)" />
+                        <defs>
+                            <linearGradient id="flame-gradient-footer" x1="50" y1="20" x2="50" y2="95" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFB347" />
+                                <stop offset="100%" stop-color="#FF5A1F" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="brand-text">لهب</span>
+                </a>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#menu-section">القائمة</a></li>
+                        <li><a href="#about">قصتنا</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; ٢٠٢٦ مطعم لهب. جميع الحقوق محفوظة. صُمم بفخامة نارية.</p>
+                <div class="footer-meta">
+                    <a href="#">سياسة الخصوصية</a>
+                    <span class="sep">•</span>
+                    <a href="#">شروط الخدمة</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Cursor Follower -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Supabase JS Library -->
+    <script src="supabase.js"></script>
+    <script src="app.js?v=2"></script>
+</body>
+</html>
